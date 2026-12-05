@@ -38,7 +38,7 @@
         }
         .zc-preloader-ring circle {
             fill: none;
-            stroke-width: 10;
+            stroke-width: 4;
         }
         .zc-ring-track { stroke: #2b2b2b; }
         .zc-ring-fill {
@@ -64,6 +64,36 @@
         }
         html.zc-loading, html.zc-loading body {
             overflow: hidden !important;
+        }
+        /* Intro al terminar de cargar: la pantalla se desvanece y se ve borrosa, el desenfoque se
+           quita poco a poco mientras se hace un zoom hasta mostrar la página completa */
+        #zcPreloader.zc-hide {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: none;
+            transition: none;
+            animation: zcIntroVeil 1.3s cubic-bezier(.4, 0, .2, 1) forwards;
+        }
+        #zcPreloader.zc-hide .zc-preloader-ring {
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        @keyframes zcIntroVeil {
+            0%   { background: rgba(10,10,10,1);   -webkit-backdrop-filter: blur(0);    backdrop-filter: blur(0);    opacity: 1; }
+            25%  { background: rgba(10,10,10,.4);  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 1; }
+            100% { background: rgba(10,10,10,0);   -webkit-backdrop-filter: blur(0);    backdrop-filter: blur(0);    opacity: 0; }
+        }
+        html.zc-intro, html.zc-intro body { overflow: hidden !important; }
+        html.zc-intro body {
+            transform-origin: 50% 25vh;
+            animation: zcIntroZoom 1.3s cubic-bezier(.2, .7, .2, 1) both;
+        }
+        @keyframes zcIntroZoom {
+            from { transform: scale(1.35); }
+            to   { transform: scale(1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html.zc-intro body { animation: none; }
         }
     
 /* ZC26 · Torneos / temporada / 1vs1 */
@@ -463,7 +493,9 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         }
         .mobile-menu-bottom {
             margin-top: auto;
+            padding-top: 36px;
         }
+        .mobile-menu-more-label { padding-bottom: 10px; }
         .mobile-menu-social {
             display: flex;
             flex-direction: column;
@@ -4828,7 +4860,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         /* Trophy room */
         .trophy-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 10px;
         }
         .trophy-item {
@@ -4878,6 +4910,14 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             font-size: 0.52rem;
             color: #888888;
             text-align: center;
+        }
+        /* Salón de la fama en celulares: 4 trofeos por fila, un poco más compactos para que quepan */
+        @media (max-width: 699px) {
+            .trophy-grid { gap: 8px 4px; }
+            .trophy-item { padding: 10px 2px; min-width: 0; }
+            .trophy-logo { width: 38px; height: 38px; }
+            .trophy-label { font-size: 0.56rem; overflow-wrap: anywhere; }
+            .trophy-date { font-size: 0.48rem; }
         }
 
         /* Modals */
@@ -7486,7 +7526,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             height: 66px;
             border-radius: 50%;
             padding: 1.5px;
-            background: conic-gradient(from 45deg, #d4af37, #FFE9A0, #B8863D, #7A4A2A, #d4af37);
+            background: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -7848,6 +7888,8 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             gap: 10px;
             flex-wrap: wrap;
         }
+        /* Cuando hay botón "Más info." arriba, el botón de YouTube queda separado de él */
+        .novedad-more-btn + .novedad-social-row { margin-top: 8px; }
         .novedad-social-btn {
             display: flex;
             align-items: center;
@@ -9886,6 +9928,36 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             .menu-backdrop.open { opacity: 1; pointer-events: auto; }
         }
 
+        /* ---- Menú de tres rayas en celulares (Android): panel lateral parcial para que no tape
+               toda la pantalla, y el fondo se ve borroso y oscurecido detrás ---- */
+        @media (max-width: 699px) {
+            .mobile-menu {
+                width: 82vw;
+                max-width: 340px;
+                border-right: 1px solid rgba(255,255,255,0.08);
+            }
+            .menu-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.35);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .3s ease;
+                z-index: 899;
+            }
+            .menu-backdrop.open { opacity: 1; pointer-events: auto; }
+        }
+        /* En tablet y escritorio el fondo también se ve borroso */
+        @media (min-width: 700px) {
+            .menu-backdrop {
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+            }
+        }
+
         /* ---- Al pasar el cursor: solo un resplandor suave; el tamaño y el grosor no cambian,
                así las demás pestañas nunca se mueven ---- */
         @media (hover: hover) and (pointer: fine) {
@@ -10118,7 +10190,18 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         .zcbracket-lines .zcbl-h { border-top: 2px solid #4b5160; margin-top: -1px; }
         .zcbracket-lines .zcbl-v { border-left: 2px solid #4b5160; margin-left: -1px; }
         .zcbracket-lines .zcbl-h.zcbl-dashed, .zcbracket-lines .zcbl-v.zcbl-dashed { border-style: dashed; }
-    </style>
+    
+        /* Pop-ups sin bordes ni resplandor */
+        .info-panel, .info-panel.gold, .info-panel.silver, .info-panel.bronze,
+        .quick-stats-panel, #quickStatsOverlay .quick-stats-panel, #hofQuickStatsOverlay .quick-stats-panel,
+        .modal-overlay .info-panel:not(.gold):not(.silver):not(.bronze),
+        .zcf-panel, .zcc-menu {
+            border: none !important;
+            border-image: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+</style>
 </head>
 <body>
 
@@ -10140,13 +10223,18 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         if (done) return;
         done = true;
         root.classList.remove("zc-loading");
+        root.classList.add("zc-intro");
         loader.classList.add("zc-hide");
         // Avisa a las demás partes de la página (p. ej. Novedades) cuando el loader ya terminó de desvanecerse
         setTimeout(function () {
             window.__zcLoaded = true;
             document.dispatchEvent(new Event("zc:loaded"));
-        }, 450);
-        setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 600);
+        }, 900);
+        // Quita el zoom (para no dejar transform en el body) y el loader cuando termina la intro
+        setTimeout(function () {
+            root.classList.remove("zc-intro");
+            if (loader.parentNode) loader.parentNode.removeChild(loader);
+        }, 1350);
     }
     // Espera a que TODAS las imágenes del documento terminen (cargadas o con error)
     function imagesReady() {
@@ -10302,7 +10390,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         <a href="#creditos" class="mobile-menu-link" data-menu-link data-i18n="nav.credits.upper" data-i18n-default="CREDITOS">CREDITOS</a>
     </div>
     <div class="mobile-menu-bottom">
-        <div class="mobile-menu-more-label" data-i18n="menu.moreLabel" data-i18n-default="MÁS ZC26">MÁS ZC26</div>
+        <div class="mobile-menu-more-label" data-i18n="menu.moreLabel" data-i18n-default="MÁS ZC-ESPORTS">MÁS ZC-ESPORTS</div>
         <div class="mobile-menu-social">
             <a href="https://www.tiktok.com/@zc.esports" target="_blank" rel="noopener" class="mobile-menu-social-link">TikTok<img src="reenviar.png" class="mobile-menu-social-icon" alt=""></a>
             <a href="https://discord.gg/jfDvXrQ2fu" target="_blank" rel="noopener" class="mobile-menu-social-link">Discord<img src="reenviar.png" class="mobile-menu-social-icon" alt=""></a>
@@ -10375,6 +10463,18 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         <div class="home-section" id="home-novedades">
             <div class="novedades-card" id="novedadesCard">
                 <div class="novedades-track" id="novedadesTrack">
+                    <div class="novedad-slide" data-novedad-index="8">
+                        <div class="novedad-img-wrap"><img src="news/dec5zcbatt.png" alt="ZC26 ESPORTS"></div>
+                        <div class="novedad-body">
+                            <div class="novedad-tag">ZC26 ESPORTS™</div>
+                            <div class="novedad-text">YA DISPONIBLE: la Gran Final completa Unorthodox vs Omen Nocte en YouTube. ¡Míralo y apoya con tu like!</div>
+                            <button type="button" class="novedad-more-btn" data-open-novedad="7">Más info.</button>
+                            <div class="novedad-social-row">
+                                <a href="https://youtu.be/Za3FkzvbXAM?si=RkG5S8wOedMAjkev" target="_blank" rel="noopener" class="novedad-social-btn"><img src="reenviar.png" alt="">Ver en YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="novedad-slide" data-novedad-index="5">
                         <div class="novedad-img-wrap"><img src="news/novedades4oct.png" alt="ZC26 ESPORTS"></div>
                         <div class="novedad-body">
@@ -10385,7 +10485,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
                     </div>
 
                     <div class="novedad-slide" data-novedad-index="7">
-                        <div class="novedad-img-wrap"><img src="news/novedades28oct.png" alt="ZC26 ESPORTS"></div>
+                        <div class="novedad-img-wrap"><img src="news/novedadestierlisttets.jpg" alt="ZC26 ESPORTS"></div>
                         <div class="novedad-body">
                             <div class="novedad-tag">ZC26 ESPORTS™</div>
                             <div class="novedad-text">Tier List de equipos: ordena a los equipos del torneo a tu manera</div>
@@ -26364,10 +26464,78 @@ const buildList = f => {
                     }
                 ]
             },
+            7: {
+                tag: "ZC26 ESPORTS™",
+                title: "YA DISPONIBLE: la Gran Final completa Unorthodox vs Omen Nocte en YouTube. ¡Míralo y apoya con tu like!",
+                hero: "news/dec5zcbatt.png",
+                date: "5 dic 2026",
+                summary: "El partido completo de la Gran Final de la ZC26 ya está en el canal de ZC26 eSports: más de 37 minutos de acción, la remontada y la tanda de penales que coronó al campeón.",
+                blocks: [
+                    {
+                        "type": "h5",
+                        "text": "REVIVE LA GRAN FINAL DE LA ZC26 COMPLETA, EN VIDEO"
+                    },
+                    {
+                        "type": "p",
+                        "text": "Ya puedes ver en YouTube el video FULL MATCH: Unorthodox v Omen Nocte | 2026 ZC26 Grand Finale, publicado en el canal oficial ZC26 eSports. Son más de 37 minutos con todos los momentos destacados de la final: el 3-3 en tiempo completo, el estelar de Mokka y la tanda de penales en la que Unorthodox se quedó con el título."
+                    },
+                    {
+                        "type": "h4",
+                        "text": "CAPÍTULOS DEL VIDEO"
+                    },
+                    {
+                        "type": "p",
+                        "text": "El video incluye capítulos para que saltes directo a cada momento de la final:"
+                    },
+                    {
+                        "type": "ul",
+                        "items": [
+                            "1:27 – Miseryoung 18'",
+                            "7:47 – Mokka 42'",
+                            "12:15 – Mokka 70'",
+                            "17:09 – Zeno 96'",
+                            "22:15 – Zeno 90+16'",
+                            "26:03 – Mokka 90+34'",
+                            "26:17 – Tanda de penales"
+                        ]
+                    },
+                    {
+                        "type": "h4",
+                        "text": "¡APOYA EL VIDEO!"
+                    },
+                    {
+                        "type": "p",
+                        "text": "Un video recién publicado depende mucho de sus primeras horas. Si disfrutaste la final, ayúdanos a que llegue a más gente:"
+                    },
+                    {
+                        "type": "ol",
+                        "items": [
+                            "Mira el [video completo de la Gran Final en YouTube](https://youtu.be/Za3FkzvbXAM?si=RkG5S8wOedMAjkev).",
+                            "Deja tu like al video.",
+                            "Escribe un comentario: cuéntanos cuál fue tu momento favorito de la final.",
+                            "Comparte el video con tus amigos y en tus grupos de Brawl Stars.",
+                            "Suscríbete al [canal](https://www.youtube.com/@ZC26eSports) para no perderte los próximos torneos y partidos."
+                        ]
+                    },
+                    {
+                        "type": "h4",
+                        "text": "MÁS ZC26"
+                    },
+                    {
+                        "type": "ul",
+                        "items": [
+                            "[Ver la Gran Final completa en YouTube](https://youtu.be/Za3FkzvbXAM?si=RkG5S8wOedMAjkev)",
+                            "[Canal de YouTube ZC26 eSports](https://www.youtube.com/@ZC26eSports)",
+                            "[Servidor de Discord ZC26 Esports](https://txcf3d.s.gy/ZC26-ESPORTS)",
+                            "[TikTok @zc.esports](https://www.tiktok.com/@zc.esports)"
+                        ]
+                    }
+                ]
+            },
             6: {
                 tag: "ZC26 ESPORTS™",
                 title: "Tier List de equipos: ordena a los equipos del torneo a tu manera",
-                hero: "news/novedades28oct.png",
+                hero: "news/novedadestierlisttets.jpg",
                 date: "28 oct 2026",
                 summary: "Arrastra los logos y ordena a todos los equipos de la ZC26 en S, A, B, C o D según tu criterio. Al terminar, descarga la imagen y compártela en el Discord.",
                 tierlist: true
