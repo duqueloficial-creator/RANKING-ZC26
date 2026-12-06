@@ -109,9 +109,40 @@
             from { opacity: 0; transform: translateY(8px); }
             to   { opacity: 1; transform: translateY(0); }
         }
+        /* ESCRITORIO (>=1024px): mismo intro, ajustado a una pantalla ancha.
+           Zoom más suave (en móvil 1.35 se ve enorme en un monitor), anclado arriba al centro,
+           y las categorías entran una a una, más despacio, cuando el velo ya se está aclarando;
+           la raya de la pestaña activa se dibuja al final. */
+        @media (min-width: 1024px) {
+            html.zc-intro body {
+                transform-origin: 50% 18vh;
+                animation-name: zcIntroZoomDesk;
+            }
+            @keyframes zcIntroZoomDesk {
+                from { transform: scale(1.12); }
+                to   { transform: scale(1); }
+            }
+            html.zc-tabs-in .section-tab {
+                animation: zcTabInDesk .6s cubic-bezier(.2, .7, .2, 1) backwards;
+                animation-delay: calc(.7s + var(--zc-tab-i, 0) * .13s);
+            }
+            @keyframes zcTabInDesk {
+                from { opacity: 0; transform: translateY(14px) scale(.96); }
+                to   { opacity: 1; transform: none; }
+            }
+            html.zc-tabs-in .section-tab.active::after {
+                animation: zcTabLineDesk .5s cubic-bezier(.2, .7, .2, 1) backwards;
+                animation-delay: 1.2s;
+            }
+            @keyframes zcTabLineDesk {
+                from { transform: scaleX(0); opacity: 0; }
+                to   { transform: scaleX(1); opacity: 1; }
+            }
+        }
         @media (prefers-reduced-motion: reduce) {
             html.zc-intro body { animation: none; }
-            html.zc-tabs-in .section-tab { animation: none; }
+            html.zc-tabs-in .section-tab,
+            html.zc-tabs-in .section-tab.active::after { animation: none; }
         }
     
 /* ZC26 · Torneos / temporada / 1vs1 */
@@ -3172,12 +3203,21 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         .zcx-crest { width: 18px; height: 18px; object-fit: contain; flex: 0 0 auto; }
         /* Gráfica: puntos más pequeños (el SVG se escala con el ancho en tablet y escritorio) */
         @media (min-width: 700px) { .zcx-svg circle { r: 2px; stroke-width: 1px; } .zcx-svg .zcx-dot { r: 2.4px; } }
-        @media (min-width: 1024px) { .zcx-svg circle { r: 1.3px; stroke-width: .7px; } .zcx-svg .zcx-dot { r: 1.7px; } }
+        @media (min-width: 1024px) { .zcx-svg circle { r: 1px; stroke-width: .6px; } .zcx-svg .zcx-dot { r: 2px; stroke-width: .5px; } .zcx-svg .zcx-vl { stroke-width: .5px; } }
         .zcx-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
         .zcx-tab { border: 0; background: rgba(255,255,255,0.08); color: #dddddd; font-size: 0.66rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
         .zcx-tab.active { background: #1a73e8; color: #fff; }
         .zcx-svg { width: 100%; height: auto; display: block; }
         .zcx-ax { font-size: 8px; fill: #a8adb5; }
+        /* Cursor sobre la gráfica: aparece la fecha y se resalta el punto sin hacer clic */
+        @media (hover: hover) and (pointer: fine) { .zcx-plot { cursor: crosshair; } }
+        .zcx-svg .zcx-dot { stroke: #fff; }
+        /* Al cambiar de año: los ejes y la cuadrícula aparecen suavemente mientras la línea se mueve */
+        @keyframes zcxFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .zcx-svg.zcx-morph text, .zcx-svg.zcx-morph line:not(.zcx-vl) { animation: zcxFadeIn .5s ease both; }
+        /* Gráfica: textos del eje (fechas como "nov 25" y números de la izquierda) más pequeños en tablet y escritorio */
+        @media (min-width: 700px) { .zcx-ax { font-size: 4.4px; } }
+        @media (min-width: 1024px) { .zcx-ax { font-size: 3.4px; } }
         .zcs-head { display: flex; align-items: stretch; background: rgba(255,255,255,0.05); border-radius: 10px 10px 0 0; overflow: hidden; margin-bottom: -12px; }
         .zcs-col { background: none; border: 0; color: #dddddd; font-size: 0.68rem; font-weight: 700; padding: 12px 6px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
         /* Cabecera alineada con las columnas de las filas (mismos anchos, separaciones y márgenes en móvil, tablet y escritorio) */
@@ -3192,6 +3232,22 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         .zcs-name { justify-content: flex-start; text-align: left; }
         .zcs-ar { display: inline-flex; align-items: center; line-height: 0; }
         #rankingList .rank-row2 { width: 100%; margin: 0; }
+        /* Escritorio (>=1024px): columnas extra de resultados en el ranking; en tablet y móvil no se muestran */
+        .zcs-col.zcs-desk, .rk-col { display: none; }
+        @media (min-width: 1024px) {
+            .zcs-col.zcs-desk { display: flex; justify-content: flex-start; text-align: left; cursor: default; }
+            .zcs-recent { flex: 0 0 140px; } .zcs-last { flex: 0 0 120px; } .zcs-delta { flex: 0 0 110px; }
+            .rk-col { display: flex; align-items: center; flex: 0 0 auto; min-width: 0; }
+            .rk-recent { width: 140px; gap: 5px; }
+            .rk-last { width: 120px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+            .rk-delta { width: 110px; font-size: 0.86rem; font-weight: 800; }
+            .rk-dot { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+            .rk-dot.rk-w { background: #1e8e3e; } .rk-dot.rk-l { background: #e11d48; } .rk-dot.rk-d { background: #6b7280; }
+            .rk-dot.rk-now { box-shadow: 0 0 0 2px rgba(255,255,255,0.28); }
+            .rk-score { font-size: 0.9rem; font-weight: 800; color: #fff; white-space: nowrap; }
+            .rk-vs { font-size: 0.64rem; color: #a8adb5; white-space: nowrap; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+            .rk-up { color: #2ecc71; } .rk-down { color: #ff4d6d; } .rk-none { color: #6f757d; font-weight: 600; }
+        }
         #rankingList { border-top-left-radius: 0; border-top-right-radius: 0; }
         .zcx-plot { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
         .zcx-tip { display: none; position: absolute; top: 6px; transform: translateX(-50%); background: #ffffff; color: #1b2433; border-radius: 10px; padding: 8px 12px; font-size: 0.64rem; line-height: 1.5; text-align: center; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.45); pointer-events: none; z-index: 3; text-transform: capitalize; }
@@ -11350,7 +11406,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             </div>
         </div>
 
-        <div class="zcs-head" id="zcsHead"><button type="button" class="zcs-col zcs-cl" data-sort="cl">CL <span class="zcs-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5M4.5 8.5L8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5L16 19l3.5-3.5"/></svg></span></button><button type="button" class="zcs-col zcs-name" data-sort="name">Jugador <span class="zcs-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5M4.5 8.5L8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5L16 19l3.5-3.5"/></svg></span></button><button type="button" class="zcs-col zcs-pts" data-sort="pts">Puntos <span class="zcs-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5M4.5 8.5L8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5L16 19l3.5-3.5"/></svg></span></button><span class="zcs-col zcs-more">Más</span></div>
+        <div class="zcs-head" id="zcsHead"><button type="button" class="zcs-col zcs-cl" data-sort="cl">CL <span class="zcs-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5M4.5 8.5L8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5L16 19l3.5-3.5"/></svg></span></button><button type="button" class="zcs-col zcs-name" data-sort="name">Jugador <span class="zcs-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5M4.5 8.5L8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5L16 19l3.5-3.5"/></svg></span></button><span class="zcs-col zcs-desk zcs-recent">Últimos resultados</span><span class="zcs-col zcs-desk zcs-last">Último resultado</span><span class="zcs-col zcs-desk zcs-delta">Último resultado +/-</span><button type="button" class="zcs-col zcs-pts" data-sort="pts">Puntos <span class="zcs-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5M4.5 8.5L8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5L16 19l3.5-3.5"/></svg></span></button><span class="zcs-col zcs-more">Más</span></div>
         <div class="panel" id="rankingList"></div>
         <div class="rank-toggle-wrap">
             <button type="button" class="rank-toggle-btn" id="rankToggleBtn">
@@ -15825,10 +15881,48 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         out[n - 1][0] = pos; out[n - 1][1] = Math.round(cur);
         return out;
     }
+    function zcxResample(pts, n) {
+        if (pts.length === n) return pts.map(q => q.slice());
+        const out = [];
+        for (let k = 0; k < n; k++) {
+            const t = n === 1 ? 0 : k / (n - 1) * (pts.length - 1), i = Math.floor(t), f = t - i;
+            const a = pts[i], b = pts[Math.min(i + 1, pts.length - 1)];
+            out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+        }
+        return out;
+    }
+    // Al cambiar de año, la línea y los puntos se mueven desde donde estaban hasta formar la nueva gráfica
     function zcxDraw(box, n) {
         const series = JSON.parse(box.dataset.series).slice(-n);
         box.dataset.n = n;
-        box.querySelector(".zcx-plot").innerHTML = zcxChartSvg(series);
+        const plot = box.querySelector(".zcx-plot");
+        if (plot._zcxRaf) { cancelAnimationFrame(plot._zcxRaf); plot._zcxRaf = 0; }
+        let from = null;
+        const oldPoly = plot.querySelector("polyline");
+        if (oldPoly) {
+            const pts = (oldPoly.getAttribute("points") || "").trim().split(/\s+/).map(t => t.split(",").map(Number)).filter(q => q.length === 2 && isFinite(q[0]) && isFinite(q[1]));
+            if (pts.length) from = pts;
+        }
+        plot.innerHTML = zcxChartSvg(series);
+        const svg = plot.querySelector("svg");
+        if (!from || !svg || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+        const poly = svg.querySelector("polyline"), dots = [...svg.querySelectorAll("circle:not(.zcx-dot)")];
+        const target = JSON.parse(svg.dataset.xy), M = Math.max(from.length, target.length);
+        const pFrom = zcxResample(from, M), pTo = zcxResample(target, M), dFrom = zcxResample(from, target.length);
+        const setPts = pts => poly.setAttribute("points", pts.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" "));
+        svg.classList.add("zcx-morph");
+        setPts(pFrom);
+        dots.forEach((c, i) => { if (dFrom[i]) { c.setAttribute("cx", dFrom[i][0]); c.setAttribute("cy", dFrom[i][1]); } });
+        const DUR = 650, t0 = performance.now();
+        const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const step = now => {
+            const t = Math.min(1, (now - t0) / DUR), e = ease(t);
+            setPts(pFrom.map((a, i) => [a[0] + (pTo[i][0] - a[0]) * e, a[1] + (pTo[i][1] - a[1]) * e]));
+            dots.forEach((c, i) => { const a = dFrom[i], b = target[i]; if (a && b) { c.setAttribute("cx", a[0] + (b[0] - a[0]) * e); c.setAttribute("cy", a[1] + (b[1] - a[1]) * e); } });
+            if (t < 1) plot._zcxRaf = requestAnimationFrame(step);
+            else { plot._zcxRaf = 0; setPts(target); svg.classList.remove("zcx-morph"); }
+        };
+        plot._zcxRaf = requestAnimationFrame(step);
     }
     (function () {
         let el = null, sx = 0, sl = 0, moved = false;
@@ -15861,6 +15955,11 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         box.querySelectorAll(".zcx-tab").forEach(t => t.classList.toggle("active", t === btn));
         zcxDraw(box, Number(btn.dataset.n));
     };
+    window.zcxTipHide = function (plot) {
+        const g = plot.querySelector(".zcx-tipg"), tip = plot.querySelector(".zcx-tip");
+        if (g) g.style.display = "none";
+        if (tip) tip.style.display = "none";
+    };
     window.zcxTip = function (e, plot) {
         const svg = plot.querySelector("svg"), box = plot.closest(".zcx-chart");
         if (!svg || !box) return;
@@ -15876,13 +15975,35 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         tip.style.display = "block";
         tip.style.left = Math.min(Math.max(c[0] / ZCX_W * 100, 30), 70) + "%";
     };
+    // Escritorio: columnas "Últimos resultados", "Último resultado" y "Último resultado +/-" (como la tabla de FIFA)
+    const ZCRK_ICO = {
+        W: '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+        L: '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+        D: '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 12h12"/></svg>'
+    };
+    function zcRankColsHtml(p) {
+        const all = (typeof ZC26_CORRECTED !== "undefined" && ZC26_CORRECTED.matches && ZC26_CORRECTED.matches[p.key]) || [];
+        const last5 = all.slice(0, 5).reverse(); // el más reciente queda a la derecha
+        const dots = last5.length
+            ? last5.map((m, i) => { const r = m[6] === "W" ? "W" : (m[6] === "L" ? "L" : "D"); return `<span class="rk-dot rk-${r.toLowerCase()}${i === last5.length - 1 ? " rk-now" : ""}">${ZCRK_ICO[r]}</span>`; }).join("")
+            : `<span class="rk-none">—</span>`;
+        const m0 = all[0];
+        const lastHtml = m0
+            ? `<span class="rk-score">${m0[2]} – ${m0[4]}</span><span class="rk-vs">vs ${m0[3]}</span>`
+            : `<span class="rk-none">—</span>`;
+        const d = Math.round((Number(p.points) - Number(p.prevPoints)) * 100) / 100;
+        const delta = !isFinite(d) || d === 0
+            ? `<span class="rk-none">—</span>`
+            : (d > 0 ? `<span class="rk-up">↑ ${d}</span>` : `<span class="rk-down">↓ ${Math.abs(d)}</span>`);
+        return `<div class="rk-col rk-recent">${dots}</div><div class="rk-col rk-last">${lastHtml}</div><div class="rk-col rk-delta">${delta}</div>`;
+    }
     function zcRankExtraHtml(p, pos, h) {
         const ms = (ZC26_CORRECTED.matches && ZC26_CORRECTED.matches[p.key]) || [];
         const crest = n => { let src = "escudo_logo/escudo-default.png"; try { src = zcTeamLogoSrc(n); } catch (e) {} return `<img class="zcx-crest" src="${src}" alt="" onerror="this.onerror=null;this.src='escudo_logo/escudo-default.png'">`; };
         const flagHtml = (() => { try { return `<span class="rank-flag2">${flagImg(p.country, true)}</span>`; } catch (e) { return ""; } })();
         const cards = ms.slice(0, 6).map(m => `<div class="zcx-card"><div class="zcx-head">${flagHtml}<span>${m[5]}</span></div><div class="zcx-body"><div class="zcx-date">${m[0]}</div><div class="zcx-row"><span>${crest(m[1])}${m[1]}</span><b>${m[2]}</b></div><div class="zcx-row"><span>${crest(m[3])}${m[3]}</span><b>${m[4]}</b></div><span class="zcx-wl ${m[6] === "W" ? "w" : (m[6] === "L" ? "l" : "d")}">${m[6]}</span></div></div>`).join("");
         const series = zcxSeries(p.key, pos, h, p);
-        return `<div class="zcx full"><div class="zcx-title">Últimos resultados</div><div class="zcx-scroll">${cards || `<div class="zcx-empty">Sin partidos registrados</div>`}</div><div class="zcx-title">Clasificación histórica</div><div class="zcx-chart" data-n="12" data-series="${JSON.stringify(series)}"><div class="zcx-tabs"><button type="button" class="zcx-tab active" data-n="12" onclick="zcxTab(this)">1 Año</button><button type="button" class="zcx-tab" data-n="30" onclick="zcxTab(this)">5 Años</button><button type="button" class="zcx-tab" data-n="40" onclick="zcxTab(this)">Todos los Años</button></div><div class="zcx-plot" onclick="zcxTip(event,this)">${zcxChartSvg(series.slice(-12))}</div></div></div>`;
+        return `<div class="zcx full"><div class="zcx-title">Últimos resultados</div><div class="zcx-scroll">${cards || `<div class="zcx-empty">Sin partidos registrados</div>`}</div><div class="zcx-title">Clasificación histórica</div><div class="zcx-chart" data-n="12" data-series="${JSON.stringify(series)}"><div class="zcx-tabs"><button type="button" class="zcx-tab active" data-n="12" onclick="zcxTab(this)">1 Año</button><button type="button" class="zcx-tab" data-n="30" onclick="zcxTab(this)">5 Años</button><button type="button" class="zcx-tab" data-n="40" onclick="zcxTab(this)">Todos los Años</button></div><div class="zcx-plot" onmousemove="zcxTip(event,this)" onmouseleave="zcxTipHide(this)" onclick="zcxTip(event,this)">${zcxChartSvg(series.slice(-12))}</div></div></div>`;
     }
 
     function renderRanking() {
@@ -15945,6 +16066,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
                             </div>
                         </div>
                     </div>
+                    ${zcRankColsHtml(p)}
                     <span class="rank-points-col">${zcFormatPoints(p.points)} pts</span>
                     <div class="rank-region region-${region.toLowerCase()}">${getRegionLabel(region)}</div>
                     <span class="rank-more-chevron"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
