@@ -3161,6 +3161,18 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         .zcx-wl { align-self: flex-end; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.66rem; font-weight: 800; color: #fff; margin-top: 4px; }
         .zcx-wl.w { background: #1e8e3e; } .zcx-wl.l { background: #e11d48; } .zcx-wl.d { background: #6b7280; }
         .zcx-empty { font-size: 0.7rem; color: #a8adb5; }
+        /* Resultados: sin barra de desplazamiento visible; en escritorio se arrastra con el ratón de lado a lado */
+        .zcx-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+        .zcx-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+        @media (hover: hover) and (pointer: fine) { .zcx-scroll { cursor: grab; user-select: none; -webkit-user-select: none; } .zcx-scroll.zcx-dragging { cursor: grabbing; } .zcx-scroll img { -webkit-user-drag: none; } }
+        /* Escudos de los equipos y bandera del jugador en las tarjetas de resultados */
+        .zcx-head { display: flex; align-items: center; gap: 6px; }
+        .zcx-head .rank-flag2 { width: 17px; height: 12px; }
+        .zcx-row > span { display: flex; align-items: center; gap: 7px; min-width: 0; }
+        .zcx-crest { width: 18px; height: 18px; object-fit: contain; flex: 0 0 auto; }
+        /* Gráfica: puntos más pequeños (el SVG se escala con el ancho en tablet y escritorio) */
+        @media (min-width: 700px) { .zcx-svg circle { r: 2px; stroke-width: 1px; } .zcx-svg .zcx-dot { r: 2.4px; } }
+        @media (min-width: 1024px) { .zcx-svg circle { r: 1.3px; stroke-width: .7px; } .zcx-svg .zcx-dot { r: 1.7px; } }
         .zcx-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
         .zcx-tab { border: 0; background: rgba(255,255,255,0.08); color: #dddddd; font-size: 0.66rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
         .zcx-tab.active { background: #1a73e8; color: #fff; }
@@ -15818,6 +15830,31 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         box.dataset.n = n;
         box.querySelector(".zcx-plot").innerHTML = zcxChartSvg(series);
     }
+    (function () {
+        let el = null, sx = 0, sl = 0, moved = false;
+        document.addEventListener("pointerdown", e => {
+            if (e.pointerType !== "mouse" || e.button !== 0) return;
+            const t = e.target.closest && e.target.closest(".zcx-scroll");
+            if (!t) return;
+            el = t; sx = e.clientX; sl = t.scrollLeft; moved = false;
+        });
+        document.addEventListener("pointermove", e => {
+            if (!el) return;
+            const dx = e.clientX - sx;
+            if (!moved && Math.abs(dx) < 4) return;
+            if (!moved) { moved = true; el.classList.add("zcx-dragging"); el.style.scrollSnapType = "none"; }
+            el.scrollLeft = sl - dx;
+            e.preventDefault();
+        }, { passive: false });
+        const end = () => {
+            if (!el) return;
+            const t = el; el = null;
+            t.classList.remove("zcx-dragging");
+            t.style.scrollSnapType = "";
+        };
+        document.addEventListener("pointerup", end);
+        document.addEventListener("pointercancel", end);
+    })();
     window.zcxTab = function (btn) {
         const box = btn.closest(".zcx-chart");
         if (!box) return;
@@ -15841,7 +15878,9 @@ body.zc-tour-1v1 #wcPred{display:none!important}
     };
     function zcRankExtraHtml(p, pos, h) {
         const ms = (ZC26_CORRECTED.matches && ZC26_CORRECTED.matches[p.key]) || [];
-        const cards = ms.slice(0, 6).map(m => `<div class="zcx-card"><div class="zcx-head">${m[5]}</div><div class="zcx-body"><div class="zcx-date">${m[0]}</div><div class="zcx-row"><span>${m[1]}</span><b>${m[2]}</b></div><div class="zcx-row"><span>${m[3]}</span><b>${m[4]}</b></div><span class="zcx-wl ${m[6] === "W" ? "w" : (m[6] === "L" ? "l" : "d")}">${m[6]}</span></div></div>`).join("");
+        const crest = n => { let src = "escudo_logo/escudo-default.png"; try { src = zcTeamLogoSrc(n); } catch (e) {} return `<img class="zcx-crest" src="${src}" alt="" onerror="this.onerror=null;this.src='escudo_logo/escudo-default.png'">`; };
+        const flagHtml = (() => { try { return `<span class="rank-flag2">${flagImg(p.country, true)}</span>`; } catch (e) { return ""; } })();
+        const cards = ms.slice(0, 6).map(m => `<div class="zcx-card"><div class="zcx-head">${flagHtml}<span>${m[5]}</span></div><div class="zcx-body"><div class="zcx-date">${m[0]}</div><div class="zcx-row"><span>${crest(m[1])}${m[1]}</span><b>${m[2]}</b></div><div class="zcx-row"><span>${crest(m[3])}${m[3]}</span><b>${m[4]}</b></div><span class="zcx-wl ${m[6] === "W" ? "w" : (m[6] === "L" ? "l" : "d")}">${m[6]}</span></div></div>`).join("");
         const series = zcxSeries(p.key, pos, h, p);
         return `<div class="zcx full"><div class="zcx-title">Últimos resultados</div><div class="zcx-scroll">${cards || `<div class="zcx-empty">Sin partidos registrados</div>`}</div><div class="zcx-title">Clasificación histórica</div><div class="zcx-chart" data-n="12" data-series="${JSON.stringify(series)}"><div class="zcx-tabs"><button type="button" class="zcx-tab active" data-n="12" onclick="zcxTab(this)">1 Año</button><button type="button" class="zcx-tab" data-n="30" onclick="zcxTab(this)">5 Años</button><button type="button" class="zcx-tab" data-n="40" onclick="zcxTab(this)">Todos los Años</button></div><div class="zcx-plot" onclick="zcxTip(event,this)">${zcxChartSvg(series.slice(-12))}</div></div></div>`;
     }
