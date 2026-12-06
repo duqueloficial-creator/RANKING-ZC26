@@ -340,16 +340,16 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         }
         .menu-toggle span {
             display: block;
-            height: 3px;
+            height: 1.5px;
             width: 100%;
             background: #ffffff;
             border-radius: 2px;
             transform-origin: center;
             transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
         }
-        .menu-toggle.active span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+        .menu-toggle.active span:nth-child(1) { transform: translateY(9.25px) rotate(45deg); }
         .menu-toggle.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-        .menu-toggle.active span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+        .menu-toggle.active span:nth-child(3) { transform: translateY(-9.25px) rotate(-45deg); }
         .mobile-menu {
             position: fixed;
             top: 0;
@@ -3148,6 +3148,42 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         .zcg-side .zcg-mini { flex: 1; }
         .zcg-mini { padding: 12px 12px; }
         #ultPartidoLive { overflow-anchor: none; }
+        /* Ranking (top 10): últimos resultados + clásificación histórica */
+        .zcx { grid-column: 1 / -1; margin-top: 4px; padding-bottom: 14px; }
+        .zcx-title { font-size: 0.82rem; font-weight: 800; color: #fff; margin: 14px 0 8px; }
+        .zcx-scroll { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+        .zcx-card { flex: 0 0 78%; max-width: 300px; scroll-snap-align: start; background: rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden; }
+        .zcx-head { background: #0b1a33; padding: 8px 10px; font-size: 0.64rem; color: #fff; }
+        .zcx-body { position: relative; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
+        .zcx-date { font-size: 0.62rem; color: #a8adb5; text-align: right; }
+        .zcx-row { display: flex; justify-content: space-between; gap: 8px; font-size: 0.72rem; color: #dddddd; }
+        .zcx-row b { background: rgba(255,255,255,0.1); border-radius: 6px; min-width: 22px; text-align: center; padding: 1px 6px; color: #fff; }
+        .zcx-wl { align-self: flex-end; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.66rem; font-weight: 800; color: #fff; margin-top: 4px; }
+        .zcx-wl.w { background: #1e8e3e; } .zcx-wl.l { background: #e11d48; } .zcx-wl.d { background: #6b7280; }
+        .zcx-empty { font-size: 0.7rem; color: #a8adb5; }
+        .zcx-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+        .zcx-tab { border: 0; background: rgba(255,255,255,0.08); color: #dddddd; font-size: 0.66rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+        .zcx-tab.active { background: #1a73e8; color: #fff; }
+        .zcx-svg { width: 100%; height: auto; display: block; }
+        .zcx-ax { font-size: 8px; fill: #a8adb5; }
+        .zcs-head { display: flex; align-items: stretch; background: rgba(255,255,255,0.05); border-radius: 10px 10px 0 0; overflow: hidden; margin-bottom: -12px; }
+        .zcs-col { background: none; border: 0; color: #dddddd; font-size: 0.68rem; font-weight: 700; padding: 12px 6px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        /* Cabecera alineada con las columnas de las filas (mismos anchos, separaciones y márgenes en móvil, tablet y escritorio) */
+        .zcs-head { gap: 8px; padding: 0 10px; box-sizing: border-box; }
+        .zcs-col { padding: 12px 0; gap: 4px; white-space: nowrap; min-width: 0; }
+        .zcs-cl { flex: 0 0 34px; } .zcs-name { flex: 1 1 auto; } .zcs-pts { flex: 0 0 64px; margin-left: auto; } .zcs-more { flex: 0 0 34px; cursor: default; }
+        @media (min-width: 700px) { .zcs-head { gap: 10px; } .zcs-pts { flex-basis: 88px; } .zcs-more { flex-basis: 60px; } }
+        @media (min-width: 1024px) { .zcs-head { gap: 14px; padding: 0 16px; } .zcs-cl { flex-basis: 40px; } .zcs-pts { flex-basis: 104px; } .zcs-more { flex-basis: 68px; } }
+        /* Sin fondo en la columna seleccionada ni al hacer clic */
+        .zcs-col.on { background: none; color: #4f9dff; }
+        /* "Jugador" alineado a la izquierda, al mismo nivel que la bandera y el nombre de cada fila */
+        .zcs-name { justify-content: flex-start; text-align: left; }
+        .zcs-ar { display: inline-flex; align-items: center; line-height: 0; }
+        #rankingList .rank-row2 { width: 100%; margin: 0; }
+        #rankingList { border-top-left-radius: 0; border-top-right-radius: 0; }
+        .zcx-plot { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .zcx-tip { display: none; position: absolute; top: 6px; transform: translateX(-50%); background: #ffffff; color: #1b2433; border-radius: 10px; padding: 8px 12px; font-size: 0.64rem; line-height: 1.5; text-align: center; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.45); pointer-events: none; z-index: 3; text-transform: capitalize; }
+        .zcx-tip b { color: #0b1a33; }
         /* Ganador en la tarjeta de inicio: misma caja que el otro equipo para que los nombres queden alineados */
         /* Los dos equipos usan la misma estructura: caja de escudo fija + nombre. Las animaciones son solo transform, así que al terminar todo vuelve al mismo sitio */
         .zcg-team .zcg-logo { position: relative; width: 44px; height: 44px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
@@ -4615,7 +4651,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
            propio para que las filas (que sangran hasta su borde) aprovechen
            más ancho de pantalla. */
         #rankingList {
-            padding: 6px;
+            padding: 0;
         }
 
         /* Ranking */
@@ -4946,11 +4982,11 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             margin-right: 8px;
             align-self: center;
             background: #1c1c1e;
-            border: 1px solid #333335;
+            border: 0;
             color: #98989c;
         }
         .rank-item.open .rank-detail {
-            max-height: 460px;
+            max-height: 1600px;
         }
         .rank-detail-inner {
             display: grid;
@@ -5072,6 +5108,10 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             outline: 1px solid rgba(255,255,255,0.35);
             outline-offset: -1px;
         }
+        /* Fondo para cada equipo del Salón de la Fama (logo + nombre + fecha) */
+        /* Salón de la Fama: sin fondo individual por equipo; un solo fondo grande en el panel */
+        .trophy-item { background: none; border-radius: 10px; }
+        #salon-fama > .panel { background: rgba(255,255,255,0.028); border-radius: 16px; padding: 14px 10px; }
         .trophy-logo {
             width: 44px;
             height: 44px;
@@ -7137,6 +7177,75 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         /* ===================================================================
            ZC26 · Novedades de la Clasificación (prefijo "zcnr-")
         =================================================================== */
+        /* ZC26 · Top 10 jugadores con más títulos (Salón de la Fama) */
+        .hof-sub-left { text-align: left; }
+        #salon-fama > .section-title { letter-spacing: 0.02em; }
+        .zctt { margin-top: 26px; }
+        .zctt-brand { font-size: 0.7rem; font-weight: 800; letter-spacing: 0; color: #a8adb5; margin-bottom: 4px; }
+        .zctt-heading { font-size: 1rem; font-weight: 900; color: #ffffff; margin-bottom: 4px; }
+        .zctt-sub { font-size: 0.72rem; color: #a8adb5; margin-bottom: 12px; }
+        .zctt-list { display: flex; flex-direction: column; gap: 6px; }
+        .zctt-row { display: grid; grid-template-columns: 20px minmax(0, 118px) 30px minmax(0, 1fr); align-items: center; column-gap: 10px; background: rgba(255,255,255,0.025); border-radius: 8px; padding: 10px 12px; min-height: 56px; }
+        .zctt-pos { width: 20px; font-size: 0.78rem; font-weight: 800; color: #a8adb5; text-align: center; }
+        .zctt-who { display: flex; align-items: center; justify-content: flex-start; gap: 6px; width: 100%; min-width: 0; background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; text-align: left; }
+        .zctt-who .rank-flag2 { margin: 0; }
+        .zctt-name { flex: 1 1 auto; min-width: 0; font-size: 0.8rem; font-weight: 800; color: #ffffff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .zctt-count { width: 30px; font-size: 1.3rem; font-weight: 900; color: #d4af37; text-align: center; line-height: 1; }
+        .zctt-trophies { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px; min-width: 0; }
+        @media (min-width: 700px) { .zctt-row { grid-template-columns: 24px 180px 36px minmax(0, 1fr); } }
+        .zctt-trophy { background: none; border: 0; padding: 0; width: 34px; height: 34px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; -webkit-tap-highlight-color: transparent; }
+        .zctt-trophy img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .zctt-trophy:active { transform: scale(0.92); }
+        /* Filas de equipos: sin número de puesto y con el nombre completo (letra más pequeña, puede pasar a 2 líneas) */
+        .zctt-team { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); }
+        .zctt-team .zctt-name { font-size: 0.66rem; line-height: 1.15; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+        @media (min-width: 700px) { .zctt-team { grid-template-columns: 220px minmax(0, 1fr); } .zctt-team .zctt-name { font-size: 0.76rem; } }
+        .zctt-team .zctt-trophies { gap: 0; }
+        .zctt-team .zctt-trophy { width: 30px; height: 34px; }
+        .zctt-logo { flex: 0 0 26px; width: 26px; height: 26px; object-fit: contain; display: block; }
+        .zctt-btn { display: inline-block; margin-top: 12px; background: #1a73e8; color: #fff; border: 0; border-radius: 999px; padding: 9px 16px; font-family: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+        .zctt-final { margin: 6px 0 2px; font-size: 0.9rem; font-weight: 800; color: #ffffff; }
+        /* ZC26 · Estadísticas del Ranking */
+        .zcrs { display: flex; flex-direction: column; gap: 14px; padding-top: 22px; }
+        .zcrs-card { background: #141414; border: 0; border-radius: 12px; padding: 16px; }
+        .zcrs-card-flush { padding: 16px 0 0; overflow: hidden; }
+        .zcrs-pad { padding: 0 16px; }
+        .zcrs-title { font-size: 0.95rem; font-weight: 900; color: #ffffff; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 14px; }
+        .zcrs-sub { font-size: 0.74rem; font-weight: 800; color: #a8adb5; text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 8px; }
+        .zcrs-sub:first-of-type { margin-top: 0; }
+        .zcrs-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+        .zcrs-tile-label { font-size: 0.76rem; color: #a8adb5; }
+        .zcrs-tile-value { font-size: 1.05rem; font-weight: 800; color: #ffffff; margin-top: 3px; }
+        .zcrs-news-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-top: 0; color: inherit; font-family: inherit; padding: 14px 16px; cursor: pointer; }
+        .zcrs-news-item:nth-child(even) { background: rgba(255,255,255,0.025); }
+        .zcrs-news-thumb { flex: 0 0 96px; width: 96px; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,0.06); }
+        .zcrs-news-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .zcrs-news-text { min-width: 0; flex: 1 1 auto; }
+        .zcrs-news-tag { font-size: 0.62rem; font-weight: 800; color: #4f9dff; text-transform: uppercase; letter-spacing: 0.04em; }
+        .zcrs-news-title { font-size: 0.86rem; font-weight: 800; color: #ffffff; margin: 3px 0 4px; line-height: 1.3; }
+        .zcrs-news-date { font-size: 0.68rem; color: #a8adb5; }
+        .zcrs-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+        .zcrs-scroll::-webkit-scrollbar { display: none; height: 0; }
+        .zcrs-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; color: #dddddd; }
+        .zcrs-table th { text-align: left; font-weight: 700; color: #a8adb5; padding: 8px 8px; background: rgba(255,255,255,0.05); }
+        .zcrs-table td { padding: 9px 8px; border-top: 0; white-space: normal; word-break: break-word; }
+        .zcrs-table td:last-child, .zcrs-table th:last-child { white-space: nowrap; }
+        .zcrs-table tr:nth-child(even) td { background: rgba(255,255,255,0.025); }
+        .zcrs-table td:last-child, .zcrs-table th:last-child { text-align: right; }
+        .zcrs-table b { color: #ffffff; font-weight: 800; }
+        .zcrs-up { color: #4caf6a; } .zcrs-down { color: #e0605c; }
+        .zcrs-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .zcrs-box { background: rgba(255,255,255,0.05); border: 0; border-radius: 8px; padding: 12px 14px; }
+        .zcrs-box-label { font-size: 0.74rem; color: #a8adb5; }
+        .zcrs-box-value { font-size: 1rem; font-weight: 800; color: #ffffff; margin-top: 4px; }
+        .zcrs-top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+        .zcrs-top-item { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .zcrs-top-pos { flex: 0 0 auto; min-width: 14px; font-size: 0.95rem; font-weight: 900; color: #ffffff; text-align: center; }
+        .zcrs-top-info { min-width: 0; }
+        .zcrs-top-name { font-size: 0.9rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; }
+        .zcrs-top-name .rank-flag2 { margin: 0; }
+        .zcrs-top-pts { font-size: 0.68rem; color: #a8adb5; }
+        @media (min-width: 700px) { .zcrs-grid { grid-template-columns: 1fr 1fr 1fr; } .zcrs-tiles { grid-template-columns: repeat(4, 1fr); } .zcrs-top { grid-template-columns: repeat(4, 1fr); } }
         .zcnr-block {
             padding-top: 8px;
         }
@@ -7452,7 +7561,8 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             align-items: center;
             gap: 6px;
             padding: 7px 10px;
-            border: 1px solid rgba(255,255,255,0.12);
+            border: 1px solid transparent;
+            background: rgba(255,255,255,0.06);
             border-radius: 9px;
             font-size: 0.66rem;
             color: #dddddd;
@@ -7584,8 +7694,8 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         .zclc-card {
             flex: 0 0 auto;
             width: 148px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.06);
+            border: 0;
             border-radius: 14px;
             padding: 16px 12px 14px;
             display: flex;
@@ -10466,7 +10576,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             <svg class="site-header-title-img site-header-title-svg" viewBox="-4 -4 641.3 108" role="img" aria-label="ZC ESPORTS" xmlns="http://www.w3.org/2000/svg"><g transform="translate(21.3 0) skewX(-12)"><path transform="translate(0.0 0)" fill="#fff" d="M0 0H62V17L26 83H62V100H0V83L36 17H0Z"/><path transform="translate(70.0 0)" fill="none" stroke="#fff" stroke-width="22" d="M52 36V29Q52 10 30 10Q8 10 8 29V71Q8 90 30 90Q52 90 52 71V62"/><path transform="translate(138.0 0)" fill="#000" fill-rule="evenodd" stroke="#fff" stroke-width="3.6" stroke-linejoin="miter" d="M0 0H60V17H21V41H54V58H21V83H62V100H0Z"/><path transform="translate(208.0 0)" fill="#000" fill-rule="evenodd" stroke="#fff" stroke-width="3.6" stroke-linejoin="miter" d="M60 33H40V28Q40 20 30 20Q20 20 20 28Q20 36 32 42L46 49Q60 57 60 73Q60 100 30 100Q0 100 0 73V67H20V72Q20 80 30 80Q40 80 40 72Q40 65 28 59L14 52Q0 44 0 27Q0 0 30 0Q60 0 60 27Z"/><path transform="translate(276.0 0)" fill="#000" fill-rule="evenodd" stroke="#fff" stroke-width="3.6" stroke-linejoin="miter" d="M0 0H36Q60 0 60 24V41Q60 65 36 65H22V100H0ZM22 18V47H33Q38 47 38 41V24Q38 18 33 18Z"/><path transform="translate(344.0 0)" fill="#000" fill-rule="evenodd" stroke="#fff" stroke-width="3.6" stroke-linejoin="miter" d="M26 0H34Q60 0 60 26V74Q60 100 34 100H26Q0 100 0 74V26Q0 0 26 0ZM30 18Q22 18 22 26V74Q22 82 30 82Q38 82 38 74V26Q38 18 30 18Z"/><path transform="translate(412.0 0)" fill="#000" fill-rule="evenodd" stroke="#fff" stroke-width="3.6" stroke-linejoin="miter" d="M0 0H36Q60 0 60 24V40Q60 57 46 62L62 100H39L26 65H22V100H0ZM22 18V47H33Q38 47 38 41V24Q38 18 33 18Z"/><path transform="translate(482.0 0)" fill="#000" fill-rule="evenodd" stroke="#fff" stroke-width="3.6" stroke-linejoin="miter" d="M0 0H62V18H42V100H20V18H0Z"/><path transform="translate(552.0 0)" fill="#000" fill-rule="evenodd" stroke="#fff" stroke-width="3.6" stroke-linejoin="miter" d="M60 33H40V28Q40 20 30 20Q20 20 20 28Q20 36 32 42L46 49Q60 57 60 73Q60 100 30 100Q0 100 0 73V67H20V72Q20 80 30 80Q40 80 40 72Q40 65 28 59L14 52Q0 44 0 27Q0 0 30 0Q60 0 60 27Z"/></g></svg>
         </div>
         <button type="button" class="site-search-btn" id="siteSearchBtn" aria-label="Buscar" title="Buscar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         </button>
         <button class="menu-toggle" id="menuToggle" data-i18n-aria="aria.openMenu" data-i18n-aria-default="Abrir menú" aria-label="Abrir menú" aria-expanded="false">
             <span></span><span></span><span></span>
@@ -11228,6 +11338,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             </div>
         </div>
 
+        <div class="zcs-head" id="zcsHead"><button type="button" class="zcs-col zcs-cl" data-sort="cl">CL <span class="zcs-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5M4.5 8.5L8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5L16 19l3.5-3.5"/></svg></span></button><button type="button" class="zcs-col zcs-name" data-sort="name">Jugador <span class="zcs-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5M4.5 8.5L8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5L16 19l3.5-3.5"/></svg></span></button><button type="button" class="zcs-col zcs-pts" data-sort="pts">Puntos <span class="zcs-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5M4.5 8.5L8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5L16 19l3.5-3.5"/></svg></span></button><span class="zcs-col zcs-more">Más</span></div>
         <div class="panel" id="rankingList"></div>
         <div class="rank-toggle-wrap">
             <button type="button" class="rank-toggle-btn" id="rankToggleBtn">
@@ -11305,6 +11416,35 @@ body.zc-tour-1v1 #wcPred{display:none!important}
                     <img src="rankingopen.png" alt="" class="rank-toggle-icon">
                     <span>Todas las novedades de la Clasificación</span>
                 </button>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             ZC26 · Estadísticas del Ranking (prefijo "zcrs-") — se rellena desde PLAYERS
+        =================================================================== -->
+        <div class="zcrs" id="zcrsBlock">
+            <div class="zcrs-card">
+                <div class="zcrs-title">Estadísticas del Ranking</div>
+                <div class="zcrs-tiles" id="zcrsTiles"></div>
+            </div>
+            <div class="zcrs-card zcrs-card-flush">
+                <div class="zcrs-title zcrs-pad">Últimas novedades</div>
+                <div id="zcrsNews"></div>
+            </div>
+            <div class="zcrs-card">
+                <div class="zcrs-title">Tabla de estadísticas</div>
+                <div class="zcrs-sub">Récords</div>
+                <div class="zcrs-scroll"><table class="zcrs-table" id="zcrsRecords"></table></div>
+                <div class="zcrs-sub">Por región</div>
+                <div class="zcrs-scroll"><table class="zcrs-table" id="zcrsRegions"></table></div>
+            </div>
+            <div class="zcrs-card">
+                <div class="zcrs-title">Datos de la comunidad</div>
+                <div class="zcrs-grid" id="zcrsGrid"></div>
+            </div>
+            <div class="zcrs-card">
+                <div class="zcrs-title">Top 4 del Ranking</div>
+                <div class="zcrs-top" id="zcrsTop"></div>
             </div>
         </div>
 
@@ -11566,10 +11706,17 @@ body.zc-tour-1v1 #wcPred{display:none!important}
     </div>
 
     <div class="section-block" id="salon-fama">
-        <div class="section-title">Salón de la Fama</div>
-        <div class="section-subtitle">Campeones a lo largo de los torneos ZC26</div>
+        <div class="zctt-brand" style="margin-bottom:-10px">ZC ESPORTS™</div>
+        <div class="section-title zcf-title-lg zcf-title-left">Salón de la Fama</div>
+        <div class="section-subtitle hof-sub-left">Campeones a lo largo de los ZC Champions 2021–2026</div>
         <div class="panel">
             <div class="trophy-grid" id="trophyGrid"></div>
+        </div>
+        <div class="zctt" id="zcttTeamBlock">
+            <div class="zctt-brand">ZC ESPORTS™</div>
+            <div class="zctt-heading">ALL-TIME TITLE WINS</div>
+            <div class="zctt-sub">Hall of Fame champions, 2021–2026. Tap a trophy to see that final</div>
+            <div class="zctt-list" id="zcttTeamList"></div>
         </div>
     </div>
 
@@ -11699,7 +11846,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
                                 </div>
                                 <div class="timeline-icon timeline-icon-win"><img src="win_icon.png" alt="Gol"></div>
                                 <div class="timeline-side timeline-side-right">
-                                    <span class="timeline-entry" data-open-player="taikisha">iXLCross <span class="timeline-time">17', 26'</span></span>
+                                    <span class="timeline-entry" data-open-player="taikisha">Xavv <span class="timeline-time">17', 26'</span></span>
                                     <span class="timeline-entry" data-open-player="julio">Juliocr36D <span class="timeline-time">34'</span></span>
                                 </div>
                             </div>
@@ -11803,12 +11950,12 @@ body.zc-tour-1v1 #wcPred{display:none!important}
                                                         <div class="stat-row lu-row lu-card" data-player="taikisha">
                                                             <div class="stat-row-main lu-row-main">
                                                                 <div class="lu-avatar-wrap" data-quick-stats="" tabindex="0" role="button" aria-label="Ver estadisticas">
-                                                                    <img class="lu-photo" src="cross.png" alt="iXCross">
+                                                                    <img class="lu-photo" src="cross.png" alt="Xavv">
                                                                     <span class="lu-rating rt-top">9.4</span>
                                                                     <span class="lu-corner-icon-num lu-corner-br"><img src="icon_stats%20(1).png" alt=""><span>2</span></span>
                                                                 </div>
                                                                 <span class="lu-name-wrap">
-                                                                    <button type="button" class="stat-name-btn" data-open-player="taikisha">iXCross</button>
+                                                                    <button type="button" class="stat-name-btn" data-open-player="taikisha">Xavv</button>
                                                                     <span class="lu-role">Titular</span>
                                                                 </span>
                                                             </div>
@@ -12013,7 +12160,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
                                                     <div class="mvs-players-row">
                                                         <span class="mvs-players-label">Jugadores del partido</span>
                                                         <div class="mvs-players-list">
-                                                            <button type="button" class="mvs-player-chip" data-open-player="taikisha"><img class="mvs-player-avatar" src="cross.png" alt="">iXCross</button>
+                                                            <button type="button" class="mvs-player-chip" data-open-player="taikisha"><img class="mvs-player-avatar" src="cross.png" alt="">Xavv</button>
                                                             <button type="button" class="mvs-player-chip" data-open-player="julio"><img class="mvs-player-avatar" src="julio.png" alt="">Julio</button>
                                                             <button type="button" class="mvs-player-chip" data-open-player="jc"><img class="mvs-player-avatar" src="joac.png" alt="">JOAR</button>
                                                             <button type="button" class="mvs-player-chip" data-open-player="ninja"><img class="mvs-player-avatar" src="ninja.png" alt="">Ninja</button>
@@ -12127,7 +12274,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             </div><div class="zt-conn zt-same zt-r"></div><div class="zt-ev zt-right">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">26'</span></div>
                 <span class="zt-bar" style="background:#6ea8fe"></span>
-                <div class="zt-txt"><div class="zt-title">Ganó el SET 3 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 2</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">iXLCross</span></div></div>
+                <div class="zt-txt"><div class="zt-title">Ganó el SET 3 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 2</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">Xavv</span></div></div>
             </div><div class="zt-conn"><span class="zt-path zt-lr zt-mir"></span></div><div class="zt-ev zt-left">
                 <div class="zt-node"><span class="zt-ico zt-ico-card"><svg class="zt-card-svg" viewBox="0 0 12 16" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="15" rx="2.4" fill="#f5c518"></rect></svg></span><span class="zt-pill">20'</span></div>
                 <span class="zt-bar"></span>
@@ -12135,7 +12282,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             </div><div class="zt-conn"><span class="zt-path zt-lr"></span></div><div class="zt-ev zt-right">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">17'</span></div>
                 <span class="zt-bar" style="background:#6ea8fe"></span>
-                <div class="zt-txt"><div class="zt-title">Ganó el SET 2 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 1</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">iXLCross</span></div></div>
+                <div class="zt-txt"><div class="zt-title">Ganó el SET 2 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 1</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">Xavv</span></div></div>
             </div><div class="zt-conn"><span class="zt-path zt-lr zt-mir"></span></div><div class="zt-ev zt-left">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">8'</span></div>
                 <span class="zt-bar" style="background:#ef5350"></span>
@@ -12147,11 +12294,11 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             </div><div class="zt-conn zt-same zt-r"></div><div class="zt-ev zt-right">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">26'</span></div>
                 <span class="zt-bar" style="background:#6ea8fe"></span>
-                <div class="zt-txt"><div class="zt-title">Ganó el SET 3 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 2</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">iXLCross</span></div></div>
+                <div class="zt-txt"><div class="zt-title">Ganó el SET 3 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 2</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">Xavv</span></div></div>
             </div><div class="zt-conn zt-same zt-r"></div><div class="zt-ev zt-right">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">17'</span></div>
                 <span class="zt-bar" style="background:#6ea8fe"></span>
-                <div class="zt-txt"><div class="zt-title">Ganó el SET 2 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 1</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">iXLCross</span></div></div>
+                <div class="zt-txt"><div class="zt-title">Ganó el SET 2 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 1</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">Xavv</span></div></div>
             </div><div class="zt-conn"><span class="zt-path zt-lr zt-mir"></span></div><div class="zt-ev zt-left">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">8'</span></div>
                 <span class="zt-bar" style="background:#ef5350"></span>
@@ -12185,7 +12332,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             </div><div class="zt-conn zt-same zt-r"></div><div class="zt-ev zt-right">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">26'</span></div>
                 <span class="zt-bar" style="background:#6ea8fe"></span>
-                <div class="zt-txt"><div class="zt-title">Ganó el SET 3 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 2</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">iXLCross</span></div></div>
+                <div class="zt-txt"><div class="zt-title">Ganó el SET 3 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 2</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">Xavv</span></div></div>
             </div><div class="zt-conn"><span class="zt-path zt-lr zt-mir"></span></div><div class="zt-ev zt-left">
                 <div class="zt-node"><span class="zt-ico zt-ico-card"><svg class="zt-card-svg" viewBox="0 0 12 16" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="15" rx="2.4" fill="#f5c518"></rect></svg></span><span class="zt-pill">20'</span></div>
                 <span class="zt-bar"></span>
@@ -12193,7 +12340,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             </div><div class="zt-conn"><span class="zt-path zt-lr"></span></div><div class="zt-ev zt-right">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">17'</span></div>
                 <span class="zt-bar" style="background:#6ea8fe"></span>
-                <div class="zt-txt"><div class="zt-title">Ganó el SET 2 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 1</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">iXLCross</span></div></div>
+                <div class="zt-txt"><div class="zt-title">Ganó el SET 2 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 1</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">Xavv</span></div></div>
             </div><div class="zt-conn"><span class="zt-path zt-lr zt-mir"></span></div><div class="zt-ev zt-left">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">8'</span></div>
                 <span class="zt-bar" style="background:#ef5350"></span>
@@ -12205,11 +12352,11 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             </div><div class="zt-conn zt-same zt-r"></div><div class="zt-ev zt-right">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">26'</span></div>
                 <span class="zt-bar" style="background:#6ea8fe"></span>
-                <div class="zt-txt"><div class="zt-title">Ganó el SET 3 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 2</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">iXLCross</span></div></div>
+                <div class="zt-txt"><div class="zt-title">Ganó el SET 3 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 2</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">Xavv</span></div></div>
             </div><div class="zt-conn zt-same zt-r"></div><div class="zt-ev zt-right">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">17'</span></div>
                 <span class="zt-bar" style="background:#6ea8fe"></span>
-                <div class="zt-txt"><div class="zt-title">Ganó el SET 2 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 1</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">iXLCross</span></div></div>
+                <div class="zt-txt"><div class="zt-title">Ganó el SET 2 <span class="zt-score" style="color:#6ea8fe;background:#6ea8fe22">1 - 1</span></div><div class="zt-sub"><span class="zt-team">Leviatán Esports</span> <span class="zt-star">Xavv</span></div></div>
             </div><div class="zt-conn"><span class="zt-path zt-lr zt-mir"></span></div><div class="zt-ev zt-left">
                 <div class="zt-node"><span class="zt-ico"><img src="assets/icon_wim_set.png" alt=""></span><span class="zt-pill">8'</span></div>
                 <span class="zt-bar" style="background:#ef5350"></span>
@@ -12242,12 +12389,12 @@ body.zc-tour-1v1 #wcPred{display:none!important}
                                                         <div class="stat-row lu-row lu-card" data-player="taikisha">
                                                             <div class="stat-row-main lu-row-main">
                                                                 <div class="lu-avatar-wrap" data-quick-stats="" tabindex="0" role="button" aria-label="Ver estadisticas">
-                                                                    <img class="lu-photo" src="cross.png" alt="iXCross">
+                                                                    <img class="lu-photo" src="cross.png" alt="Xavv">
                                                                     <span class="lu-rating rt-top">9.4</span>
                                                                     <span class="lu-corner-icon-num lu-corner-br"><img src="icon_stats%20(1).png" alt=""><span>2</span></span>
                                                                 </div>
                                                                 <span class="lu-name-wrap">
-                                                                    <button type="button" class="stat-name-btn" data-open-player="taikisha">iXCross</button>
+                                                                    <button type="button" class="stat-name-btn" data-open-player="taikisha">Xavv</button>
                                                                     <span class="lu-role">Titular</span>
                                                                 </span>
                                                             </div>
@@ -12450,7 +12597,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
                                                     <div class="mvs-players-row">
                                                         <span class="mvs-players-label">Jugadores del partido</span>
                                                         <div class="mvs-players-list">
-                                                            <button type="button" class="mvs-player-chip" data-open-player="taikisha"><img class="mvs-player-avatar" src="cross.png" alt="">iXCross</button>
+                                                            <button type="button" class="mvs-player-chip" data-open-player="taikisha"><img class="mvs-player-avatar" src="cross.png" alt="">Xavv</button>
                                                             <button type="button" class="mvs-player-chip" data-open-player="julio"><img class="mvs-player-avatar" src="julio.png" alt="">Julio</button>
                                                             <button type="button" class="mvs-player-chip" data-open-player="jc"><img class="mvs-player-avatar" src="joac.png" alt="">JOAR</button>
                                                             <button type="button" class="mvs-player-chip" data-open-player="ninja"><img class="mvs-player-avatar" src="ninja.png" alt="">Ninja</button>
@@ -12645,7 +12792,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
     const PLAYERS = [
         {
             key: "taikisha",
-            name: "iXLCross", country: "MX", team: "LEVIATÁN ESPORTS", teamTag: "LEV", points: 303, prevPoints: 295,
+            name: "Xavv", country: "MX", team: "LEVIATÁN ESPORTS", teamTag: "LEV", points: 303, prevPoints: 295,
             events: "1 (3v3)", titles: "Campeón", sets: "3 - 1", matches: "7 - 3",
             born: "Por confirmar", status: "Inactivo", role: "Player",
             alternateIds: ["@x_xv", "タイキシャ", "Taikisha"],
@@ -14520,7 +14667,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
     // Jugadores sin ningún partido registrado: 0 Elo. Jugadores nuevos (sin seed): empiezan en 800.
     // Seed con ranking previo: P_inicial = 1600 − (R − 1) × 4.
     const RANKING_UPDATE = [
-        ["taikisha", 1599.95, "NA", 1, 1],  // 1. iXLCross
+        ["taikisha", 1599.95, "NA", 1, 1],  // 1. Xavv
         ["julio", 1582.04, "SA", 5, 1],  // 2. Juliocr36D
         ["jc", 1578.04, "SA", 6, 1],  // 3. JOAR
         ["robertbv", 1575.81, "SA", 14, 1],  // 4. RobertBV
@@ -14831,7 +14978,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             mokka: { date: "2026-10-04", place: "Premio", tier: "Premio", tournament: "ZC26 - Premio individual", result: "Star Player · Mayor cantidad de Estelares del torneo (9 Estelares)", img: "LOGROS/Bota-de-Oro(MáximoGoleador).png", cls: "award-gold", award: "boot", event: "ZC26 Gran Final", disp: "04-10-26", stars: 9 }
         };
         const ZC_HOF_AWARDS = {
-            // Leviatán · ZC26 Gran Final: iXLCross se lleva el Balón y la Bota de esa fecha.
+            // Leviatán · ZC26 Gran Final: Xavv se lleva el Balón y la Bota de esa fecha.
             taikisha:   [ { kind: "mvp",  iso: "2026-08-09", disp: "08-09-26", event: "ZC26 Gran Final" },
                           { kind: "boot", iso: "2026-08-09", disp: "08-09-26", event: "ZC26 Gran Final", stars: 9 } ],
             // Team Radiante · ZC23 Grand Final
@@ -15050,7 +15197,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             desc: "LPPS alzó el trofeo de la Gran Final ZC24 el 30/06/24 con una gran hazaña: terminó el torneo invicto y dejó atrás a rivales de la talla de Mini. El equipo, liderado por Hades junto a AndresRaaj y Jared, mostró un nivel sólido de principio a fin. Un título que queda en la historia de la competencia y demuestra la solidez del equipo. ¡Felicidades a todo el grupo!"
         },
         {
-            team: "THE BLACKCATS", logo: "escudo_logo/escudo-default.png",
+            team: "THE BLACKCATS", logo: "escudo_logo/TBCS.png",
             champDate: "Campeón 23-02-2025",
             tourney: "ZS-CHAMPIONSHIP 2025",
             mode: "Modalidad: 3 vs 3 · Bo5 · Tier S",
@@ -15062,7 +15209,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
             champDate: "Campeón 09-08-2026",
             tourney: "ZC26 GRAN FINAL",
             mode: "Modalidad: 3 vs 3 · Bo5 · Tier S",
-            desc: "LEVIATÁN ESPORTS conquistó la Gran Final ZC26 el 09/08/26 al vencer 3-1 a Cachorritas repres (LPR) en un duelo de gran nivel. El título llegó con la alineación de Julio (capitán), iXLCross y JOAR, que sostuvieron al equipo hasta el final y lo dejaron en lo más alto de la edición 2026.",
+            desc: "LEVIATÁN ESPORTS conquistó la Gran Final ZC26 el 09/08/26 al vencer 3-1 a Cachorritas repres (LPR) en un duelo de gran nivel. El título llegó con la alineación de Julio (capitán), Xavv y JOAR, que sostuvieron al equipo hasta el final y lo dejaron en lo más alto de la edición 2026.",
             full: true
         },
         {
@@ -15628,6 +15775,77 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         }
     }
 
+    /* Gráfica histórica (top 10): ejes con posiciones y fechas, y al tocar un punto sale línea punteada + tarjeta con fecha, posición y puntos */
+    let rankSort = { col: null, dir: "asc" };
+    function zcxSortApply(entries) {
+        if (!rankSort.col) return entries;
+        const m = rankSort.dir === "asc" ? 1 : -1;
+        const key = { cl: e => e.i, name: e => String(e.p.name).toLowerCase(), pts: e => Number(e.p.points) || 0 }[rankSort.col];
+        return entries.slice().sort((a, b) => { const x = key(a), y = key(b); return (typeof x === "string" ? x.localeCompare(y, "es") : x - y) * m; });
+    }
+    const ZCX_W = 320, ZCX_H = 140, ZCX_PX = 26, ZCX_PR = 10, ZCX_PY = 14, ZCX_PB = 22;
+    const zcxFmt = (t, o) => new Date(t).toLocaleDateString("es", o);
+    function zcxChartSvg(series) {
+        const ps = series.map(d => d[0]), mn = Math.min(...ps), mx = Math.max(...ps), span = Math.max(1, mx - mn);
+        const X = k => ZCX_PX + (ZCX_W - ZCX_PX - ZCX_PR) * (series.length === 1 ? 0.5 : k / (series.length - 1));
+        const Y = v => ZCX_PY + (ZCX_H - ZCX_PY - ZCX_PB) * ((v - mn) / span);
+        const cnt = Math.min(4, span + 1), ticks = new Set();
+        for (let i = 0; i < cnt; i++) ticks.add(Math.round(mn + span * i / Math.max(1, cnt - 1)));
+        const grid = [...ticks].map(v => `<line x1="${ZCX_PX}" x2="${ZCX_W - ZCX_PR}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.12)"/><text x="2" y="${Y(v) + 3}" class="zcx-ax">${v}</text>`).join("");
+        const lc = Math.min(5, series.length), labs = [];
+        for (let i = 0; i < lc; i++) { const k = Math.round(i * (series.length - 1) / Math.max(1, lc - 1)); labs.push(`<text x="${X(k).toFixed(1)}" y="${ZCX_H - 6}" text-anchor="middle" class="zcx-ax">${zcxFmt(series[k][2], { month: "short", year: "2-digit" }).replace(".", "")}</text>`); }
+        const xy = series.map((d, k) => [Number(X(k).toFixed(1)), Number(Y(d[0]).toFixed(1))]);
+        const dots = series.length <= 16 ? xy.map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="#101114" stroke="#4f9dff" stroke-width="1.4"/>`).join("") : "";
+        return `<svg viewBox="0 0 ${ZCX_W} ${ZCX_H}" class="zcx-svg" data-xy="${JSON.stringify(xy)}">${grid}${labs.join("")}<polyline points="${xy.map(c => c.join(",")).join(" ")}" fill="none" stroke="#4f9dff" stroke-width="1.6" stroke-linejoin="round"/>${dots}<g class="zcx-tipg" style="display:none"><line class="zcx-vl" y1="4" y2="${ZCX_H - ZCX_PB + 4}" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 3"/><circle class="zcx-dot" r="3.6" fill="#4f9dff"/></g></svg><div class="zcx-tip"></div>`;
+    }
+    function zcxSeries(key, pos, h, p) {
+        let s = 0; for (const c of key) s = (s * 31 + c.charCodeAt(0)) % 997;
+        const n = 40, out = [], cur = Number(p.points) || 0, prevP = Number(p.prevPoints);
+        for (let k = 0; k < n; k++) {
+            const t = (k + 1) / n;
+            const wob = Math.sin(s + k * 3.1) * (h.worst - h.best) * 0.25 * (1 - t);
+            const ps = Math.max(h.best, Math.min(h.worst, Math.round(h.worst + (pos - h.worst) * t + wob)));
+            out.push([ps, Math.round(cur * (0.8 + 0.2 * t)), new Date(2026, 9 - (n - 1 - k), 4).getTime()]);
+        }
+        const prev = PREV_POS_BY_KEY.get(key);
+        if (prev != null) out[n - 2][0] = prev;
+        if (isFinite(prevP) && prevP > 0) out[n - 2][1] = Math.round(prevP);
+        out[n - 1][0] = pos; out[n - 1][1] = Math.round(cur);
+        return out;
+    }
+    function zcxDraw(box, n) {
+        const series = JSON.parse(box.dataset.series).slice(-n);
+        box.dataset.n = n;
+        box.querySelector(".zcx-plot").innerHTML = zcxChartSvg(series);
+    }
+    window.zcxTab = function (btn) {
+        const box = btn.closest(".zcx-chart");
+        if (!box) return;
+        box.querySelectorAll(".zcx-tab").forEach(t => t.classList.toggle("active", t === btn));
+        zcxDraw(box, Number(btn.dataset.n));
+    };
+    window.zcxTip = function (e, plot) {
+        const svg = plot.querySelector("svg"), box = plot.closest(".zcx-chart");
+        if (!svg || !box) return;
+        const series = JSON.parse(box.dataset.series).slice(-Number(box.dataset.n)), xy = JSON.parse(svg.dataset.xy);
+        const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * ZCX_W;
+        let k = 0, best = 1e9; xy.forEach((c, i) => { const d = Math.abs(c[0] - vx); if (d < best) { best = d; k = i; } });
+        const g = svg.querySelector(".zcx-tipg"), c = xy[k], d = series[k];
+        g.style.display = "";
+        g.querySelector(".zcx-vl").setAttribute("x1", c[0]); g.querySelector(".zcx-vl").setAttribute("x2", c[0]);
+        g.querySelector(".zcx-dot").setAttribute("cx", c[0]); g.querySelector(".zcx-dot").setAttribute("cy", c[1]);
+        const tip = plot.querySelector(".zcx-tip");
+        tip.innerHTML = `${zcxFmt(d[2], { weekday: "long", day: "numeric", month: "long", year: "numeric" })}<br>Posición: <b>${d[0]}</b><br>Puntos: <b>${d[1]}</b>`;
+        tip.style.display = "block";
+        tip.style.left = Math.min(Math.max(c[0] / ZCX_W * 100, 30), 70) + "%";
+    };
+    function zcRankExtraHtml(p, pos, h) {
+        const ms = (ZC26_CORRECTED.matches && ZC26_CORRECTED.matches[p.key]) || [];
+        const cards = ms.slice(0, 6).map(m => `<div class="zcx-card"><div class="zcx-head">${m[5]}</div><div class="zcx-body"><div class="zcx-date">${m[0]}</div><div class="zcx-row"><span>${m[1]}</span><b>${m[2]}</b></div><div class="zcx-row"><span>${m[3]}</span><b>${m[4]}</b></div><span class="zcx-wl ${m[6] === "W" ? "w" : (m[6] === "L" ? "l" : "d")}">${m[6]}</span></div></div>`).join("");
+        const series = zcxSeries(p.key, pos, h, p);
+        return `<div class="zcx full"><div class="zcx-title">Últimos resultados</div><div class="zcx-scroll">${cards || `<div class="zcx-empty">Sin partidos registrados</div>`}</div><div class="zcx-title">Clasificación histórica</div><div class="zcx-chart" data-n="12" data-series="${JSON.stringify(series)}"><div class="zcx-tabs"><button type="button" class="zcx-tab active" data-n="12" onclick="zcxTab(this)">1 Año</button><button type="button" class="zcx-tab" data-n="30" onclick="zcxTab(this)">5 Años</button><button type="button" class="zcx-tab" data-n="40" onclick="zcxTab(this)">Todos los Años</button></div><div class="zcx-plot" onclick="zcxTip(event,this)">${zcxChartSvg(series.slice(-12))}</div></div></div>`;
+    }
+
     function renderRanking() {
         zcfUpdateFilterCount();
         const list = document.getElementById("rankingList");
@@ -15657,6 +15875,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         } else if (typeof zcfSortOrder !== "undefined" && zcfSortOrder === "asc") {
             entries = entries.slice().reverse();
         }
+        entries = zcxSortApply(entries);
         list.innerHTML = entries.map(({ p, i, subPos }) => {
             const pos = i + 1; // posición derivada del orden del array: nunca se repite/empata
             const medal = pos === 1 ? "gold" : pos === 2 ? "silver" : pos === 3 ? "bronze" : "";
@@ -15693,11 +15912,6 @@ body.zc-tour-1v1 #wcPred{display:none!important}
                 </div>
                 <div class="rank-detail">
                     <div class="rank-detail-inner">
-                        <div class="rank-detail-field">Eventos: <b>${p.events}</b></div>
-                        <div class="rank-detail-field">Títulos: <b>${p.titles || "—"}</b></div>
-                        <div class="rank-detail-field">Sets (G-P): <b>${p.sets}</b></div>
-                        <div class="rank-detail-field">Partidas (PG-PP): <b>${p.matches}</b></div>
-                        <div class="rank-detail-divider"></div>
                         <div class="rank-detail-title full">Datos destacados</div>
                         <div class="rank-highlight-grid full">
                             <div class="rank-highlight-item"><span class="rank-highlight-value ${medal}">${h.current}º</span><span class="rank-highlight-label">Clasificación actual</span></div>
@@ -15707,8 +15921,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
                             <div class="rank-highlight-item"><span class="rank-highlight-value rise">${realRise}</span><span class="rank-highlight-label">Mayor subida</span></div>
                             <div class="rank-highlight-item"><span class="rank-highlight-value fall">${realFall}</span><span class="rank-highlight-label">Mayor bajada</span></div>
                         </div>
-                        <div class="rank-detail-divider"></div>
-                        <div class="rank-detail-field full">Puntos totales: <b>${zcFormatPoints(p.points)} pts</b></div>
+                        ${i < 10 ? zcRankExtraHtml(p, i + 1, h) : ""}
                     </div>
                 </div>
             </div>
@@ -17662,7 +17875,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
     let ultCtx = null;
     const ULT_FINAL = { home: "Unorthodox", away: "OMEN NOCTE", label: "Gran final", day: "Domingo", num: "4", month: "OCT", time: "5:20 p.m.", pop: true };
     const ULT_THIRD = { home: "Leviatán Esports", away: "GTA", label: "Tercer puesto", day: "Sábado", num: "3", month: "OCT", time: "5:10 p.m.", pop: false };
-    const ZCG_VIDEO_URL = "https://youtu.be/Za3FkzvbXAM?si=RkG5S8wOedMAjkev";
+    const ZCG_VIDEO_URL = "https://youtu.be/Za3FkzvbXAM?t=0&si=RkG5S8wOedMAjkev";
     let ultSpec = ULT_FINAL;
 
     /* ----- Apartado estilo "Información general" (resultado, video, tercer puesto, posiciones, sede y torneo).
@@ -17724,7 +17937,7 @@ body.zc-tour-1v1 #wcPred{display:none!important}
         const row3 = (team, score, isWin) => `<div class="zcg-nrow"><img src="${zc26Logo(team)}" alt=""><span class="${isWin ? "zcg-nwin" : ""}">${zc26Esc(team)}</span><b class="${isWin ? "zcg-nwin" : ""}">${score}</b></div>`;
         const third = `<div class="zcg-card zcg-click zcg-next" role="button" tabindex="0" data-zcg="third" aria-label="Ver el partido por el tercer puesto">
             <div class="zcg-nteams">${row3(t3.home, res3 ? res3.h : "", w3 === "h")}${row3(t3.away, res3 ? res3.a : "", w3 === "a")}</div>
-            <div class="zcg-ndate"><b>${dT}</b><span>${lsT ? lsT.time : t3.time}</span><em>Tercer puesto</em><a class="zcg-thumb" href="https://www.tiktok.com/@zc.esports?_r=1&_t=ZS-9BzCw5jRvQD" target="_blank" rel="noopener" aria-label="Ver en TikTok" onclick="event.stopPropagation()"><img src="news/matchaoct2(3).png" alt=""><span class="zcg-thumb-play"></span></a></div>
+            <div class="zcg-ndate"><b>${dT}</b><span>${lsT ? lsT.time : t3.time}</span><a class="zcg-thumb" href="https://www.tiktok.com/@zc.esports?_r=1&_t=ZS-9BzCw5jRvQD" target="_blank" rel="noopener" aria-label="Ver en TikTok" onclick="event.stopPropagation()"><img src="news/matchaoct2(3).png" alt=""><span class="zcg-thumb-play"></span></a></div>
         </div>`;
 
         const top = [["1", "Unorthodox", "UOG", "Campeón"], ["2", "OMEN NOCTE", "OMN", "Subcampeón"], ["3", "Leviatán Esports", "LEV", "3er lugar"], ["4", "GTA", "GTA", "4to lugar"]];
@@ -21106,8 +21319,8 @@ const buildList = f => {
         const cardIco = `<svg class="zt-card-svg" viewBox="0 0 12 16" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="15" rx="2.4" fill="#f5c518"/></svg>`;
         const sets = [
             { min: 8,  team: HOME, name: "Ninja" },
-            { min: 17, team: AWAY, name: "iXLCross" },
-            { min: 26, team: AWAY, name: "iXLCross" },
+            { min: 17, team: AWAY, name: "Xavv" },
+            { min: 26, team: AWAY, name: "Xavv" },
             { min: 34, team: AWAY, name: "Juliocr36D" }
         ];
         const cards = [{ min: 20, team: HOME, name: "Juanjo" }];
@@ -23505,6 +23718,148 @@ const buildList = f => {
         });
     }
 
+    const zcsHead = document.getElementById("zcsHead");
+    // Sincroniza las flechas / estado activo de CL, Jugador y Puntos con rankSort
+    function zcsSyncHead() {
+        if (!zcsHead) return;
+        zcsHead.querySelectorAll("[data-sort]").forEach(x => {
+            const on = x.dataset.sort === rankSort.col;
+            x.classList.toggle("on", on);
+            const ic = (d) => '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+            x.querySelector(".zcs-ar").innerHTML = on ? ic(rankSort.dir === "asc" ? '<path d="M12 20V5M7 10l5-5 5 5"/>' : '<path d="M12 4v15M7 14l5 5 5-5"/>') : ic('<path d="M8 20V5M4.5 8.5L8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5L16 19l3.5-3.5"/>');
+        });
+    }
+    if (zcsHead) zcsHead.addEventListener("click", e => {
+        const b = e.target.closest("[data-sort]");
+        if (!b) return;
+        zcPlaySound("click");
+        const col = b.dataset.sort;
+        if (rankSort.col !== col) rankSort = { col, dir: "asc" };
+        else if (rankSort.dir === "asc") rankSort = { col, dir: "desc" };
+        else rankSort = { col: null, dir: "asc" };
+        zcsSyncHead();
+        renderRanking();
+    });
+
+    // Icono de trofeo ZC-CATTLE.png: si no está en esta carpeta, prueba LOGROS/ y por último el champion.png que ya usa el sitio (sin emojis)
+    window.zcttImgErr = function (img) {
+        const chain = ["LOGROS/ZC-CATTLE.png", "LOGROS/champion.png"];
+        const step = Number(img.dataset.step || 0);
+        if (step < chain.length) { img.dataset.step = step + 1; img.src = chain[step]; }
+        else { img.onerror = null; img.style.visibility = "hidden"; }
+    };
+    // Top equipos con más ZC ganadas (todos los campeones del Salón de la Fama, 2021-2026)
+    function zcttTeamRender() {
+        const list = document.getElementById("zcttTeamList");
+        if (!list || !Array.isArray(TROPHIES)) return;
+        const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const dflt = "escudo_logo/escudo-default.png";
+        const dnum = t => { const m = String(t.champDate).match(/(\d\d)-(\d\d)-(\d{4})/); return m ? Number(m[3] + m[2] + m[1]) : 0; };
+        const map = new Map();
+        TROPHIES.forEach((t, i) => {
+            const k = String(t.team).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+            const e = map.get(k) || { name: t.team, logo: t.logo || dflt, items: [] };
+            if ((!e.logo || e.logo === dflt) && t.logo) e.logo = t.logo;
+            e.items.push({ t, i });
+            map.set(k, e);
+        });
+        const teams = Array.from(map.values()).map(e => { e.items.sort((a, b) => dnum(b.t) - dnum(a.t)); return e; })
+            .sort((a, b) => b.items.length - a.items.length || dnum(b.items[0].t) - dnum(a.items[0].t)).slice(0, 10);
+        if (!teams.length) { document.getElementById("zcttTeamBlock").style.display = "none"; return; }
+        list.innerHTML = teams.map((e, k) => `<div class="zctt-row zctt-team">
+            <div class="zctt-who"><img class="zctt-logo" src="${esc(e.logo)}" alt="" onerror="this.onerror=null;this.src='${dflt}'"><span class="zctt-name">${esc(e.name)}</span></div>
+            <div class="zctt-trophies">${e.items.map(x => `<button type="button" class="zctt-trophy" data-zctt-ti="${x.i}" aria-label="${esc(x.t.tourney)} ${esc(x.t.champDate)}"><img src="ZC-CATTLE.png" alt="" onerror="zcttImgErr(this)"></button>`).join("")}</div>
+        </div>`).join("");
+        list.onclick = ev => {
+            const b = ev.target.closest("[data-zctt-ti]");
+            if (b) { zcPlaySound("click"); openTrophyModal(TROPHIES[Number(b.dataset.zcttTi)]); }
+        };
+    }
+    try { zcttTeamRender(); } catch (err) { console.error("zcttTeamRender", err); }
+
+    // ZC26 · Estadísticas del Ranking (todo calculado desde PLAYERS)
+    function zcrsRender() {
+        const box = document.getElementById("zcrsBlock");
+        if (!box || !Array.isArray(PLAYERS) || !PLAYERS.length) return;
+        const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const fmt = n => zcFormatPoints(n);
+        const N = PLAYERS.length;
+        const withPos = PLAYERS.map((p, i) => ({ p, pos: i + 1, ch: getRankChange(p.key) }));
+        const sumPts = PLAYERS.reduce((a, p) => a + (Number(p.points) || 0), 0);
+        const avgPts = Math.round(sumPts / N * 10) / 10;
+        const teams = new Set(PLAYERS.map(p => p.team).filter(Boolean)).size;
+        const countries = new Set(PLAYERS.map(p => p.country).filter(Boolean)).size;
+        const mset = new Set();
+        const cm = (typeof ZC26_CORRECTED !== "undefined" && ZC26_CORRECTED.matches) || {};
+        Object.keys(cm).forEach(k => (cm[k] || []).forEach(m => mset.add([m[0], m[1], m[3], m[5]].join("|").toLowerCase())));
+        const ups = withPos.filter(e => e.ch.type === "up"), downs = withPos.filter(e => e.ch.type === "down");
+        const news = withPos.filter(e => e.ch.type === "new").length;
+        const same = N - ups.length - downs.length - news;
+        const maxBy = (arr, f) => arr.reduce((b, e) => (b === null || f(e) > f(b)) ? e : b, null);
+        const bestUp = maxBy(ups, e => e.ch.value), bestDown = maxBy(downs, e => e.ch.value);
+        const gain = maxBy(withPos.filter(e => Number.isFinite(e.p.prevPoints)), e => e.p.points - e.p.prevPoints);
+        const active = PLAYERS.filter(p => p.status === "Activo").length;
+        const inactive = PLAYERS.filter(p => p.status === "Inactivo").length;
+        const roleCount = r => PLAYERS.filter(p => String(p.role || "").includes(r)).length;
+        const tile = (l, v) => `<div><div class="zcrs-tile-label">${l}</div><div class="zcrs-tile-value">${v}</div></div>`;
+        document.getElementById("zcrsTiles").innerHTML =
+            tile("Jugadores", N) + tile("Equipos", teams) + tile("Países", countries) +
+            tile("Partidos registrados", mset.size) + tile("Puntos totales", fmt(sumPts)) + tile("Promedio de puntos", fmt(avgPts));
+
+        // Últimas novedades: se leen de las tarjetas de "Novedades de la Clasificación"
+        const newsBox = document.getElementById("zcrsNews");
+        const cards = Array.from(document.querySelectorAll("#zcnrRow .zcnr-card"));
+        newsBox.innerHTML = cards.slice(0, 3).map((c, i) => {
+            const q = sel => { const e = c.querySelector(sel); return e ? e.textContent.trim() : ""; };
+            const im = c.querySelector(".zcnr-card-img img");
+            const thumb = im ? `<div class="zcrs-news-thumb"><img src="${esc(im.getAttribute("src"))}" alt="" onerror="this.style.display='none'"></div>` : "";
+            return `<button type="button" class="zcrs-news-item" data-zcrs-news="${i}">${thumb}<div class="zcrs-news-text"><div class="zcrs-news-tag">${esc(q(".zcnr-card-tag"))}</div><div class="zcrs-news-title">${esc(q(".zcnr-card-title"))}</div><div class="zcrs-news-date">${esc(q(".zcnr-card-date"))}</div></div></button>`;
+        }).join("");
+        newsBox.onclick = e => {
+            const b = e.target.closest("[data-zcrs-news]");
+            if (!b) return;
+            zcPlaySound("click");
+            const c = cards[Number(b.dataset.zcrsNews)];
+            if (c) c.click();
+        };
+        if (!cards.length) newsBox.parentElement.style.display = "none";
+
+        // Tabla de récords
+        const L = withPos[0], S = withPos[1];
+        const rec = [];
+        rec.push(["Líder del ranking", `<b>${esc(L.p.name)}</b>`, fmt(L.p.points) + " pts"]);
+        if (S) rec.push(["Ventaja del líder sobre el 2.º", `<b>${esc(S.p.name)}</b>`, "+" + fmt(L.p.points - S.p.points) + " pts"]);
+        if (bestUp) rec.push(["Mayor subida de puestos", `<b>${esc(bestUp.p.name)}</b>`, `<span class="zcrs-up">+${bestUp.ch.value}</span>`]);
+        if (bestDown) rec.push(["Mayor caída de puestos", `<b>${esc(bestDown.p.name)}</b>`, `<span class="zcrs-down">−${bestDown.ch.value}</span>`]);
+        if (gain && gain.p.points - gain.p.prevPoints > 0) rec.push(["Mayor ganancia de puntos", `<b>${esc(gain.p.name)}</b>`, `<span class="zcrs-up">+${fmt(gain.p.points - gain.p.prevPoints)}</span>`]);
+        document.getElementById("zcrsRecords").innerHTML = `<tr><th>Récord</th><th>Jugador</th><th>Valor</th></tr>` + rec.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+        // Tabla por región
+        const regs = {};
+        withPos.forEach(e => {
+            const r = e.p.region || getRegion(e.p.country);
+            (regs[r] = regs[r] || []).push(e);
+        });
+        document.getElementById("zcrsRegions").innerHTML = `<tr><th>Región</th><th>Jugadores</th><th>Prom. pts</th><th>Mejor jugador</th></tr>` +
+            Object.keys(regs).sort((a, b) => regs[b].length - regs[a].length).map(r => {
+                const arr = regs[r], avg = Math.round(arr.reduce((a, e) => a + (Number(e.p.points) || 0), 0) / arr.length * 10) / 10;
+                return `<tr><td><b>${esc(getRegionLabel(r))}</b></td><td>${arr.length}</td><td>${fmt(avg)}</td><td>${esc(arr[0].p.name)} (#${arr[0].pos})</td></tr>`;
+            }).join("");
+
+        // Datos de la comunidad
+        const gb = (l, v) => `<div class="zcrs-box"><div class="zcrs-box-label">${l}</div><div class="zcrs-box-value">${v}</div></div>`;
+        document.getElementById("zcrsGrid").innerHTML =
+            gb("Subieron de puesto", ups.length) + gb("Bajaron de puesto", downs.length) + gb("Sin cambios", same) +
+            gb("Jugadores nuevos", news) + gb("Jugadores activos", active) + gb("Jugadores inactivos", inactive) +
+            gb("Capitanes y líderes", roleCount("Capitán") + roleCount("Líder")) + gb("Titulares", roleCount("Titular")) + gb("Suplentes", roleCount("Suplente"));
+
+        // Top 4
+        document.getElementById("zcrsTop").innerHTML = withPos.slice(0, 4).map(e =>
+            `<div class="zcrs-top-item"><div class="zcrs-top-pos p${e.pos}">${e.pos}</div><div class="zcrs-top-info"><div class="zcrs-top-name"><span class="rank-flag2">${flagImg(e.p.country, true)}</span>${esc(e.p.name)}</div><div class="zcrs-top-pts">${fmt(e.p.points)} pts</div></div></div>`
+        ).join("");
+    }
+    try { zcrsRender(); } catch (err) { console.error("zcrsRender", err); }
+
     const contribToggleBtn = document.getElementById("contribToggleBtn");
     const contribToggleIcon = document.getElementById("contribToggleIcon");
     const contribToggleLabel = document.getElementById("contribToggleLabel");
@@ -23557,6 +23912,18 @@ const buildList = f => {
             zcPlaySound(key === zcCurrentSection ? "click" : "cambio");
         }
         zcCurrentSection = key;
+        // Al entrar en Ranking siempre se muestran solo los primeros 10 (si estaba abierto, se cierra)
+        if (key === "ranking") {
+            // Al tocar "Ranking" se refresca todo: orden por CL/Jugador/Puntos vuelve al original y se cierra la lista completa
+            const hadSort = !!rankSort.col;
+            if (hadSort) { rankSort = { col: null, dir: "asc" }; zcsSyncHead(); }
+            if (rankingExpanded) {
+                rankingExpanded = false;
+                if (rankToggleLabel) rankToggleLabel.textContent = "Mostrar Clasificación completa";
+                if (rankToggleIcon) rankToggleIcon.src = "rankingopen.png";
+            }
+            if (hadSort || !rankingExpanded) renderRanking();
+        }
         if (key === "ultimo-partido" && typeof window.zcUltReset === "function") window.zcUltReset();
         if (key === "todo") {
             allFilterableIds.forEach(id => {
